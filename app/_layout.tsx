@@ -1,9 +1,8 @@
-import { ClerkProvider, useAuth } from '@clerk/clerk-expo';
+import { ClerkProvider } from '@clerk/clerk-expo';
 import { tokenCache } from '@clerk/clerk-expo/token-cache';
 import { Stack } from 'expo-router';
 
 export default function RootLayout() {
-
   return (
     <ClerkProvider tokenCache={tokenCache} publishableKey='pk_test_cmljaC1iaXNvbi00My5jbGVyay5hY2NvdW50cy5kZXYk'>
       <InitialLayout />
@@ -11,9 +10,8 @@ export default function RootLayout() {
   )
 }
 
-
 const InitialLayout = () => {
-  const { isSignedIn } = useAuth();
+  const isSignedIn = true
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
